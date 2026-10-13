@@ -15,7 +15,10 @@ Guitar_processorAudioProcessorEditor::Guitar_processorAudioProcessorEditor(Guita
 {
     // Make sure that before the constructor has finished, you've set the
     // editor's size to whatever you need it to be.
-    setSize (400, 300);
+
+    // Для standalone: открыть окно развёрнутым под рабочую область основного дисплея.
+    auto area = juce::Desktop::getInstance().getDisplays().getMainDisplay().userArea;
+    setSize (area.getWidth(), area.getHeight());
 }
 
 Guitar_processorAudioProcessorEditor::~Guitar_processorAudioProcessorEditor()
