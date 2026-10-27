@@ -144,6 +144,14 @@
     </Bscmake>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="..\..\Source\AudioEffect.cpp"/>
+    <ClCompile Include="..\..\Source\BasePanel.cpp"/>
+    <ClCompile Include="..\..\Source\PresetsComponent.cpp"/>
+    <ClCompile Include="..\..\Source\TunerComponent.cpp"/>
+    <ClCompile Include="..\..\Source\EffectsChainComponent.cpp"/>
+    <ClCompile Include="..\..\Source\WorkAreaComponent.cpp"/>
+    <ClCompile Include="..\..\Source\SideMenuComponent.cpp"/>
+    <ClCompile Include="..\..\Source\HeadComponent.cpp"/>
     <ClCompile Include="..\..\Source\PluginProcessor.cpp"/>
     <ClCompile Include="..\..\Source\PluginEditor.cpp"/>
     <ClCompile Include="..\..\..\..\..\..\JUCE\JUCE\modules\juce_audio_basics\audio_play_head\juce_AudioPlayHead.cpp">
@@ -3089,6 +3097,15 @@
     <ClCompile Include="..\..\JuceLibraryCode\include_juce_gui_extra.cpp"/>
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="..\..\Source\AudioEffect.h"/>
+    <ClInclude Include="..\..\Source\BasePanel.h"/>
+    <ClInclude Include="..\..\Source\UIColours.h"/>
+    <ClInclude Include="..\..\Source\PresetsComponent.h"/>
+    <ClInclude Include="..\..\Source\TunerComponent.h"/>
+    <ClInclude Include="..\..\Source\EffectsChainComponent.h"/>
+    <ClInclude Include="..\..\Source\WorkAreaComponent.h"/>
+    <ClInclude Include="..\..\Source\SideMenuComponent.h"/>
+    <ClInclude Include="..\..\Source\HeadComponent.h"/>
     <ClInclude Include="..\..\Source\PluginProcessor.h"/>
     <ClInclude Include="..\..\Source\PluginEditor.h"/>
     <ClInclude Include="..\..\..\..\..\..\JUCE\JUCE\modules\juce_audio_basics\audio_play_head\juce_AudioPlayHead.h"/>

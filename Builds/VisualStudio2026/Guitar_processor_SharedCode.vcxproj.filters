@@ -2,6 +2,33 @@
 
 <Project ToolsVersion="18.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
+    <Filter Include="Guitar_processor\Source\Effects">
+      <UniqueIdentifier>{894581A1-5EC4-AC1B-FB8B-789A957B93EF}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Guitar_processor\Source\GUI\Common">
+      <UniqueIdentifier>{77B77CBB-18D2-24AE-FA40-D0B38808A635}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Guitar_processor\Source\GUI\Presets">
+      <UniqueIdentifier>{9239ADAE-CD88-1B4D-8DCA-2453CBD4A030}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Guitar_processor\Source\GUI\Tuner">
+      <UniqueIdentifier>{C520CAA8-EE09-5289-EEF4-3D917C658CCF}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Guitar_processor\Source\GUI\EffectsChain">
+      <UniqueIdentifier>{BA776450-95E4-AC01-C68E-18EEF334EFB8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Guitar_processor\Source\GUI\WorkArea">
+      <UniqueIdentifier>{88B20F8E-859D-3799-6472-0715493853B6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Guitar_processor\Source\GUI\SideMenu">
+      <UniqueIdentifier>{765A28CC-4220-D8CB-9D23-18C93DC34596}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Guitar_processor\Source\GUI\HeadComponent">
+      <UniqueIdentifier>{9C274020-5F91-F7E4-249C-4315AD9CEE35}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Guitar_processor\Source\GUI">
+      <UniqueIdentifier>{2A9EE780-4FC2-3916-1D0A-E3A7C4A5EC7F}</UniqueIdentifier>
+    </Filter>
     <Filter Include="Guitar_processor\Source">
       <UniqueIdentifier>{A07A8C62-3BCA-6FB8-A06A-D822E7536A23}</UniqueIdentifier>
     </Filter>
@@ -832,6 +859,30 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="..\..\Source\AudioEffect.cpp">
+      <Filter>Guitar_processor\Source\Effects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Source\BasePanel.cpp">
+      <Filter>Guitar_processor\Source\GUI\Common</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Source\PresetsComponent.cpp">
+      <Filter>Guitar_processor\Source\GUI\Presets</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Source\TunerComponent.cpp">
+      <Filter>Guitar_processor\Source\GUI\Tuner</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Source\EffectsChainComponent.cpp">
+      <Filter>Guitar_processor\Source\GUI\EffectsChain</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Source\WorkAreaComponent.cpp">
+      <Filter>Guitar_processor\Source\GUI\WorkArea</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Source\SideMenuComponent.cpp">
+      <Filter>Guitar_processor\Source\GUI\SideMenu</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Source\HeadComponent.cpp">
+      <Filter>Guitar_processor\Source\GUI\HeadComponent</Filter>
+    </ClCompile>
     <ClCompile Include="..\..\Source\PluginProcessor.cpp">
       <Filter>Guitar_processor\Source</Filter>
     </ClCompile>
@@ -3981,6 +4032,33 @@
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="..\..\Source\AudioEffect.h">
+      <Filter>Guitar_processor\Source\Effects</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Source\BasePanel.h">
+      <Filter>Guitar_processor\Source\GUI\Common</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Source\UIColours.h">
+      <Filter>Guitar_processor\Source\GUI\Common</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Source\PresetsComponent.h">
+      <Filter>Guitar_processor\Source\GUI\Presets</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Source\TunerComponent.h">
+      <Filter>Guitar_processor\Source\GUI\Tuner</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Source\EffectsChainComponent.h">
+      <Filter>Guitar_processor\Source\GUI\EffectsChain</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Source\WorkAreaComponent.h">
+      <Filter>Guitar_processor\Source\GUI\WorkArea</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Source\SideMenuComponent.h">
+      <Filter>Guitar_processor\Source\GUI\SideMenu</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Source\HeadComponent.h">
+      <Filter>Guitar_processor\Source\GUI\HeadComponent</Filter>
+    </ClInclude>
     <ClInclude Include="..\..\Source\PluginProcessor.h">
       <Filter>Guitar_processor\Source</Filter>
     </ClInclude>

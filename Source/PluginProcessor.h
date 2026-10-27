@@ -59,5 +59,8 @@ private:
 	juce::AudioProcessorValueTreeState::ParameterLayout createParameterLayout();
 
     juce::AudioProcessorValueTreeState apvts;
+    	
+
+
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (Guitar_processorAudioProcessor)
 };

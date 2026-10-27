@@ -4,6 +4,52 @@
               addUsingNamespaceToJuceHeader="0" jucerFormatVersion="1">
   <MAINGROUP id="rtOIeb" name="Guitar_processor">
     <GROUP id="{CC1F5DBB-D553-191A-4463-476310AD00B4}" name="Source">
+      <GROUP id="{26899D6C-311B-151B-32EC-FFF5BE0F14A2}" name="Effects">
+        <FILE id="I01Mpn" name="AudioEffect.cpp" compile="1" resource="0" file="Source/AudioEffect.cpp"/>
+        <FILE id="cXQJVS" name="AudioEffect.h" compile="0" resource="0" file="Source/AudioEffect.h"/>
+      </GROUP>
+      <GROUP id="{1FF4F5C0-3C89-306A-7F8E-2CC353BAC353}" name="GUI">
+        <GROUP id="{580FEF80-9C12-F2E4-2611-CDD217CC458A}" name="Common">
+          <FILE id="iu7Qca" name="BasePanel.cpp" compile="1" resource="0" file="Source/BasePanel.cpp"/>
+          <FILE id="VFJeLm" name="BasePanel.h" compile="0" resource="0" file="Source/BasePanel.h"/>
+          <FILE id="JR2XEX" name="UIColours.h" compile="0" resource="0" file="Source/UIColours.h"/>
+        </GROUP>
+        <GROUP id="{B2392212-C4C6-F6A8-76F5-80CEDE875379}" name="Presets">
+          <FILE id="iUI2jP" name="PresetsComponent.cpp" compile="1" resource="0"
+                file="Source/PresetsComponent.cpp"/>
+          <FILE id="CLFBEw" name="PresetsComponent.h" compile="0" resource="0"
+                file="Source/PresetsComponent.h"/>
+        </GROUP>
+        <GROUP id="{94BB3EC6-CD92-138A-901D-BFE1667DD1D7}" name="Tuner">
+          <FILE id="NCk7Uh" name="TunerComponent.cpp" compile="1" resource="0"
+                file="Source/TunerComponent.cpp"/>
+          <FILE id="C8bTkD" name="TunerComponent.h" compile="0" resource="0"
+                file="Source/TunerComponent.h"/>
+        </GROUP>
+        <GROUP id="{0A144851-11A0-72F0-8921-98625644C411}" name="EffectsChain">
+          <FILE id="nh7VjC" name="EffectsChainComponent.cpp" compile="1" resource="0"
+                file="Source/EffectsChainComponent.cpp"/>
+          <FILE id="Y1kRdq" name="EffectsChainComponent.h" compile="0" resource="0"
+                file="Source/EffectsChainComponent.h"/>
+        </GROUP>
+        <GROUP id="{8C5B46E2-5BDF-2412-9F28-2198CFFB9279}" name="WorkArea">
+          <FILE id="Jcmxi4" name="WorkAreaComponent.cpp" compile="1" resource="0"
+                file="Source/WorkAreaComponent.cpp"/>
+          <FILE id="HyvPau" name="WorkAreaComponent.h" compile="0" resource="0"
+                file="Source/WorkAreaComponent.h"/>
+        </GROUP>
+        <GROUP id="{53B61A4F-2BA2-3872-AB13-710B1E38EE31}" name="SideMenu">
+          <FILE id="cuVdal" name="SideMenuComponent.cpp" compile="1" resource="0"
+                file="Source/SideMenuComponent.cpp"/>
+          <FILE id="nKc3rq" name="SideMenuComponent.h" compile="0" resource="0"
+                file="Source/SideMenuComponent.h"/>
+        </GROUP>
+        <GROUP id="{64ADF7EF-390F-D353-3F29-7469F6D0AC72}" name="HeadComponent">
+          <FILE id="BKVXZI" name="HeadComponent.cpp" compile="1" resource="0"
+                file="Source/HeadComponent.cpp"/>
+          <FILE id="TePu1N" name="HeadComponent.h" compile="0" resource="0" file="Source/HeadComponent.h"/>
+        </GROUP>
+      </GROUP>
       <FILE id="cOCeQh" name="PluginProcessor.cpp" compile="1" resource="0"
             file="Source/PluginProcessor.cpp"/>
       <FILE id="mBtBq6" name="PluginProcessor.h" compile="0" resource="0"
