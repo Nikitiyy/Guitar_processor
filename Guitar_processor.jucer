@@ -4,9 +4,20 @@
               addUsingNamespaceToJuceHeader="0" jucerFormatVersion="1">
   <MAINGROUP id="rtOIeb" name="Guitar_processor">
     <GROUP id="{CC1F5DBB-D553-191A-4463-476310AD00B4}" name="Source">
+      <GROUP id="{ED4BE7B3-BA1A-C183-AA25-3748BCF6ABFF}" name="common">
+        <FILE id="CDAjHv" name="EffectParameter.h" compile="0" resource="0"
+              file="Source/EffectParameter.h"/>
+        <FILE id="a8QoNc" name="EffectType.h" compile="0" resource="0" file="Source/EffectType.h"/>
+      </GROUP>
       <GROUP id="{26899D6C-311B-151B-32EC-FFF5BE0F14A2}" name="Effects">
-        <FILE id="I01Mpn" name="AudioEffect.cpp" compile="1" resource="0" file="Source/AudioEffect.cpp"/>
+        <GROUP id="{EB7D1B3E-DC48-3D5B-90ED-4286AE76F966}" name="Distortion">
+          <FILE id="XBrYVx" name="BossDS1.cpp" compile="1" resource="0" file="Source/BossDS1.cpp"/>
+          <FILE id="fpQLTx" name="BossDS1.h" compile="0" resource="0" file="Source/BossDS1.h"/>
+          <FILE id="lQ8lxQ" name="Distortion.h" compile="0" resource="0" file="Source/Distortion.h"/>
+        </GROUP>
         <FILE id="cXQJVS" name="AudioEffect.h" compile="0" resource="0" file="Source/AudioEffect.h"/>
+        <FILE id="sYxRVZ" name="NAMEffect.cpp" compile="1" resource="0" file="Source/NAMEffect.cpp"/>
+        <FILE id="upb5Qx" name="NAMEffect.h" compile="0" resource="0" file="Source/NAMEffect.h"/>
       </GROUP>
       <GROUP id="{1FF4F5C0-3C89-306A-7F8E-2CC353BAC353}" name="GUI">
         <GROUP id="{580FEF80-9C12-F2E4-2611-CDD217CC458A}" name="Common">
@@ -81,7 +92,7 @@
   <EXPORTFORMATS>
     <VS2026 targetFolder="Builds/VisualStudio2026">
       <CONFIGURATIONS>
-        <CONFIGURATION isDebug="1" name="Debug" targetName="Guitar_processor"/>
+        <CONFIGURATION isDebug="1" name="Debug" targetName="Guitar_processor" headerPath="D:\&#1059;&#1085;&#1080;&#1082;\&#1057;&#1055;\Course_project\Guitar_processor\NeuralAmpModelerCore&#10;D:\&#1059;&#1085;&#1080;&#1082;\&#1057;&#1055;\Course_project\Guitar_processor\NeuralAmpModelerCore\NAM&#10;D:\&#1059;&#1085;&#1080;&#1082;\&#1057;&#1055;\Course_project\Guitar_processor\NeuralAmpModelerCore\Dependencies\eigen&#10;D:\&#1059;&#1085;&#1080;&#1082;\&#1057;&#1055;\Course_project\Guitar_processor\NeuralAmpModelerCore\Dependencies\nlohmann"/>
         <CONFIGURATION isDebug="0" name="Release" targetName="Guitar_processor"/>
       </CONFIGURATIONS>
       <MODULEPATHS>

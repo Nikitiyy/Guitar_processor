@@ -9,6 +9,7 @@
 #include "PluginProcessor.h"
 #include "PluginEditor.h"
 #include <iostream>
+
 //==============================================================================
 Guitar_processorAudioProcessor::Guitar_processorAudioProcessor()
 #ifndef JucePlugin_PreferredChannelConfigurations
@@ -20,7 +21,8 @@ Guitar_processorAudioProcessor::Guitar_processorAudioProcessor()
         .withOutput("Output", juce::AudioChannelSet::stereo(), true)
 #endif
     ),
-    apvts(*this, nullptr, "PARAMETERS", createParameterLayout())
+    apvts(*this, nullptr, "PARAMETERS", createParameterLayout()),
+    ds1(1, "Boss-DS1", 0.1f, 20.0f, 0)
 #endif
 { }
 
@@ -29,6 +31,7 @@ Guitar_processorAudioProcessor::~Guitar_processorAudioProcessor()
 }
 
 //==============================================================================
+#pragma region CLOSE
 const juce::String Guitar_processorAudioProcessor::getName() const
 {
     return JucePlugin_Name;
@@ -89,7 +92,7 @@ const juce::String Guitar_processorAudioProcessor::getProgramName (int index)
 void Guitar_processorAudioProcessor::changeProgramName (int index, const juce::String& newName)
 {
 }
-
+#pragma endregion  
 //==============================================================================
 void Guitar_processorAudioProcessor::prepareToPlay (double sampleRate, int samplesPerBlock)
 {
@@ -140,14 +143,15 @@ void Guitar_processorAudioProcessor::processBlock (juce::AudioBuffer<float>& buf
     }
 
     float gain = *apvts.getRawParameterValue("gain");
-    for (int channel = 0; channel < totalNumInputChannels; ++channel)
-    {
-        auto* channelData = buffer.getWritePointer (channel);
-        for(int i = 0; i < buffer.getNumSamples(); i++)
-        {
-            channelData[i] *= gain;
-        }
-    }
+    ds1.process(buffer);
+    //for (int channel = 0; channel < totalNumInputChannels; ++channel)
+    //{
+    //    auto* channelData = buffer.getWritePointer (channel);
+    //    for(int i = 0; i < buffer.getNumSamples(); i++)
+    //    {
+    //        channelData[i] *= gain;
+    //    }
+    //}
 }
 
 //==============================================================================

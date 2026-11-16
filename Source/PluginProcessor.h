@@ -9,6 +9,8 @@
 #pragma once
 
 #include <JuceHeader.h>
+#include "get_dsp.h"
+#include "BossDS1.h"
 
 //==============================================================================
 /**
@@ -59,6 +61,7 @@ private:
 	juce::AudioProcessorValueTreeState::ParameterLayout createParameterLayout();
 
     juce::AudioProcessorValueTreeState apvts;
+    BossDS1 ds1;
     	
 
 

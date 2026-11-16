@@ -2,6 +2,12 @@
 
 <Project ToolsVersion="18.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
+    <Filter Include="Guitar_processor\Source\common">
+      <UniqueIdentifier>{FDB79398-E655-DDFF-134F-6F5CD8D349FE}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Guitar_processor\Source\Effects\Distortion">
+      <UniqueIdentifier>{CEAD0370-0F41-5A74-7065-DF5CE141963D}</UniqueIdentifier>
+    </Filter>
     <Filter Include="Guitar_processor\Source\Effects">
       <UniqueIdentifier>{894581A1-5EC4-AC1B-FB8B-789A957B93EF}</UniqueIdentifier>
     </Filter>
@@ -859,7 +865,10 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="..\..\Source\AudioEffect.cpp">
+    <ClCompile Include="..\..\Source\BossDS1.cpp">
+      <Filter>Guitar_processor\Source\Effects\Distortion</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Source\NAMEffect.cpp">
       <Filter>Guitar_processor\Source\Effects</Filter>
     </ClCompile>
     <ClCompile Include="..\..\Source\BasePanel.cpp">
@@ -4032,7 +4041,22 @@
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="..\..\Source\EffectParameter.h">
+      <Filter>Guitar_processor\Source\common</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Source\EffectType.h">
+      <Filter>Guitar_processor\Source\common</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Source\BossDS1.h">
+      <Filter>Guitar_processor\Source\Effects\Distortion</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Source\Distortion.h">
+      <Filter>Guitar_processor\Source\Effects\Distortion</Filter>
+    </ClInclude>
     <ClInclude Include="..\..\Source\AudioEffect.h">
+      <Filter>Guitar_processor\Source\Effects</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Source\NAMEffect.h">
       <Filter>Guitar_processor\Source\Effects</Filter>
     </ClInclude>
     <ClInclude Include="..\..\Source\BasePanel.h">
