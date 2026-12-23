@@ -22,7 +22,7 @@ protected:
 	void applyTone(float* channelData, int size, int tone);
 	float calcTone();
 public:
-	BossDS1(int id, const juce::String name, float level, float tone, float dist);
+	BossDS1(juce::String id);
 	~BossDS1() {}
 	void process(juce::AudioBuffer<float>& buffer) override;
 	void prepareToPlay(double samplesRate, int samplePerBlock) override;

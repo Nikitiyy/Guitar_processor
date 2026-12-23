@@ -4,20 +4,60 @@
               addUsingNamespaceToJuceHeader="0" jucerFormatVersion="1">
   <MAINGROUP id="rtOIeb" name="Guitar_processor">
     <GROUP id="{CC1F5DBB-D553-191A-4463-476310AD00B4}" name="Source">
+      <GROUP id="{EF4AD636-D0DC-4DD1-CE74-8A3CF04D750B}" name="Presets">
+        <FILE id="hOsaj5" name="PresetsManager.cpp" compile="1" resource="0"
+              file="Source/PresetsManager.cpp"/>
+        <FILE id="mzPDue" name="PresetsManager.h" compile="0" resource="0"
+              file="Source/PresetsManager.h"/>
+      </GROUP>
+      <GROUP id="{383523A5-5B5D-0198-03A2-EC31E0F1401C}" name="Audio">
+        <FILE id="vgAcRc" name="AudioEngine.cpp" compile="1" resource="0" file="Source/AudioEngine.cpp"/>
+        <FILE id="QRInuS" name="AudioEngine.h" compile="0" resource="0" file="Source/AudioEngine.h"/>
+        <FILE id="iDjEVF" name="EffectChain.cpp" compile="1" resource="0" file="Source/EffectChain.cpp"/>
+        <FILE id="bwvl2r" name="EffectChain.h" compile="0" resource="0" file="Source/EffectChain.h"/>
+        <FILE id="oA7Pok" name="EffectChainExchange.cpp" compile="1" resource="0"
+              file="Source/EffectChainExchange.cpp"/>
+        <FILE id="oVciRu" name="EffectChainExchange.h" compile="0" resource="0"
+              file="Source/EffectChainExchange.h"/>
+      </GROUP>
       <GROUP id="{ED4BE7B3-BA1A-C183-AA25-3748BCF6ABFF}" name="common">
+        <FILE id="e0TIez" name="EffectCreationInfo.h" compile="0" resource="0"
+              file="Source/EffectCreationInfo.h"/>
+        <FILE id="EZW33P" name="EffectModel.h" compile="0" resource="0" file="Source/EffectModel.h"/>
         <FILE id="CDAjHv" name="EffectParameter.h" compile="0" resource="0"
               file="Source/EffectParameter.h"/>
+        <FILE id="KneNF3" name="EffectSerialization.cpp" compile="1" resource="0"
+              file="Source/EffectSerialization.cpp"/>
+        <FILE id="AubJF0" name="EffectSerialization.h" compile="0" resource="0"
+              file="Source/EffectSerialization.h"/>
         <FILE id="a8QoNc" name="EffectType.h" compile="0" resource="0" file="Source/EffectType.h"/>
       </GROUP>
       <GROUP id="{26899D6C-311B-151B-32EC-FFF5BE0F14A2}" name="Effects">
+        <FILE id="hL66RT" name="EffectFactory.cpp" compile="1" resource="0"
+              file="Source/EffectFactory.cpp"/>
+        <FILE id="lUuKfx" name="EffectFactory.h" compile="0" resource="0" file="Source/EffectFactory.h"/>
+        <GROUP id="{4E04C264-1D33-5DC9-357B-0C57779D7B41}" name="NAM">
+          <GROUP id="{C2A17A64-107C-6D00-5E8E-F6D0F979D41B}" name="NAMAmpCab">
+            <FILE id="ZlNvl6" name="NAMAmpCab.cpp" compile="1" resource="0" file="Source/NAMAmpCab.cpp"/>
+            <FILE id="IZDWAu" name="NAMAmpCab.h" compile="0" resource="0" file="Source/NAMAmpCab.h"/>
+          </GROUP>
+          <FILE id="VBtPlM" name="NAMDeviceType.h" compile="0" resource="0" file="Source/NAMDeviceType.h"/>
+          <FILE id="sYxRVZ" name="NAMEffect.cpp" compile="1" resource="0" file="Source/NAMEffect.cpp"/>
+          <FILE id="upb5Qx" name="NAMEffect.h" compile="0" resource="0" file="Source/NAMEffect.h"/>
+          <FILE id="f9OEh9" name="NAMFactory.cpp" compile="1" resource="0" file="Source/NAMFactory.cpp"/>
+          <FILE id="XYk5vt" name="NAMFactory.h" compile="0" resource="0" file="Source/NAMFactory.h"/>
+          <FILE id="OrQq3u" name="NAMModelInfo.h" compile="0" resource="0" file="Source/NAMModelInfo.h"/>
+          <FILE id="BeLSiu" name="NAMModelManager.cpp" compile="1" resource="0"
+                file="Source/NAMModelManager.cpp"/>
+          <FILE id="YigWs2" name="NAMModelManager.h" compile="0" resource="0"
+                file="Source/NAMModelManager.h"/>
+        </GROUP>
         <GROUP id="{EB7D1B3E-DC48-3D5B-90ED-4286AE76F966}" name="Distortion">
           <FILE id="XBrYVx" name="BossDS1.cpp" compile="1" resource="0" file="Source/BossDS1.cpp"/>
           <FILE id="fpQLTx" name="BossDS1.h" compile="0" resource="0" file="Source/BossDS1.h"/>
           <FILE id="lQ8lxQ" name="Distortion.h" compile="0" resource="0" file="Source/Distortion.h"/>
         </GROUP>
         <FILE id="cXQJVS" name="AudioEffect.h" compile="0" resource="0" file="Source/AudioEffect.h"/>
-        <FILE id="sYxRVZ" name="NAMEffect.cpp" compile="1" resource="0" file="Source/NAMEffect.cpp"/>
-        <FILE id="upb5Qx" name="NAMEffect.h" compile="0" resource="0" file="Source/NAMEffect.h"/>
       </GROUP>
       <GROUP id="{1FF4F5C0-3C89-306A-7F8E-2CC353BAC353}" name="GUI">
         <GROUP id="{580FEF80-9C12-F2E4-2611-CDD217CC458A}" name="Common">
@@ -81,6 +121,7 @@
             useGlobalPath="1"/>
     <MODULE id="juce_audio_utils" showAllCode="1" useLocalCopy="0" useGlobalPath="1"/>
     <MODULE id="juce_core" showAllCode="1" useLocalCopy="0" useGlobalPath="1"/>
+    <MODULE id="juce_cryptography" showAllCode="1" useLocalCopy="0" useGlobalPath="1"/>
     <MODULE id="juce_data_structures" showAllCode="1" useLocalCopy="0" useGlobalPath="1"/>
     <MODULE id="juce_events" showAllCode="1" useLocalCopy="0" useGlobalPath="1"/>
     <MODULE id="juce_graphics" showAllCode="1" useLocalCopy="0" useGlobalPath="1"/>
@@ -93,7 +134,7 @@
     <VS2026 targetFolder="Builds/VisualStudio2026">
       <CONFIGURATIONS>
         <CONFIGURATION isDebug="1" name="Debug" targetName="Guitar_processor" headerPath="D:\&#1059;&#1085;&#1080;&#1082;\&#1057;&#1055;\Course_project\Guitar_processor\NeuralAmpModelerCore&#10;D:\&#1059;&#1085;&#1080;&#1082;\&#1057;&#1055;\Course_project\Guitar_processor\NeuralAmpModelerCore\NAM&#10;D:\&#1059;&#1085;&#1080;&#1082;\&#1057;&#1055;\Course_project\Guitar_processor\NeuralAmpModelerCore\Dependencies\eigen&#10;D:\&#1059;&#1085;&#1080;&#1082;\&#1057;&#1055;\Course_project\Guitar_processor\NeuralAmpModelerCore\Dependencies\nlohmann"/>
-        <CONFIGURATION isDebug="0" name="Release" targetName="Guitar_processor"/>
+        <CONFIGURATION isDebug="0" name="Release" targetName="Guitar_processor" headerPath="D:\&#1059;&#1085;&#1080;&#1082;\&#1057;&#1055;\Course_project\Guitar_processor\NeuralAmpModelerCore&#10;D:\&#1059;&#1085;&#1080;&#1082;\&#1057;&#1055;\Course_project\Guitar_processor\NeuralAmpModelerCore\NAM&#10;D:\&#1059;&#1085;&#1080;&#1082;\&#1057;&#1055;\Course_project\Guitar_processor\NeuralAmpModelerCore\Dependencies\eigen&#10;D:\&#1059;&#1085;&#1080;&#1082;\&#1057;&#1055;\Course_project\Guitar_processor\NeuralAmpModelerCore\Dependencies\nlohmann"/>
       </CONFIGURATIONS>
       <MODULEPATHS>
         <MODULEPATH id="juce_audio_basics" path="../../../../JUCE/JUCE/modules"/>
@@ -109,6 +150,7 @@
         <MODULEPATH id="juce_graphics" path="../../../../JUCE/JUCE/modules"/>
         <MODULEPATH id="juce_gui_basics" path="../../../../JUCE/JUCE/modules"/>
         <MODULEPATH id="juce_gui_extra" path="../../../../JUCE/JUCE/modules"/>
+        <MODULEPATH id="juce_cryptography" path="../../../../JUCE/JUCE/modules"/>
       </MODULEPATHS>
     </VS2026>
   </EXPORTFORMATS>

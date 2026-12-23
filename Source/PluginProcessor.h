@@ -11,11 +11,16 @@
 #include <JuceHeader.h>
 #include "get_dsp.h"
 #include "BossDS1.h"
+#include "NAMEffect.h"
+#include "NAMModelManager.h"
+#include "AudioEngine.h"
+#include "PresetsManager.h"
+#include "EffectSerialization.h"
 
 //==============================================================================
 /**
 */
-class Guitar_processorAudioProcessor  : public juce::AudioProcessor
+class Guitar_processorAudioProcessor  : public juce::AudioProcessor, juce::Timer
 {
 public:
     //==============================================================================
@@ -54,15 +59,24 @@ public:
     //==============================================================================
     void getStateInformation (juce::MemoryBlock& destData) override;
     void setStateInformation (const void* data, int sizeInBytes) override;
+    const std::vector<NAMModelInfo>& getNAMModels();
+    const NAMModelInfo* getNAMModelById(const juce::String& id);
 
+    bool createEffectCreationInfos(const juce::ValueTree& preset, std::vector<EffectCreationInfo>& result);
+
+    bool loadPreset(const juce::String& presetId);
+
+    void timerCallback() override;
 private:
     //==============================================================================
 
 	juce::AudioProcessorValueTreeState::ParameterLayout createParameterLayout();
-
-    juce::AudioProcessorValueTreeState apvts;
-    BossDS1 ds1;
-    	
+    
+    std::unique_ptr<juce::AudioProcessorValueTreeState> apvts;
+    std::unique_ptr<AudioEngine> audioEngine;
+	juce::ValueTree currentPreset;
+	std::unique_ptr<NAMModelManager> namModelManager;
+	std::unique_ptr<PresetsManager> presetsManager;
 
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (Guitar_processorAudioProcessor)

@@ -9,6 +9,7 @@
 #include "PluginProcessor.h"
 #include "PluginEditor.h"
 #include <iostream>
+#include "EffectType.h"
 
 //==============================================================================
 Guitar_processorAudioProcessor::Guitar_processorAudioProcessor()
@@ -21,13 +22,32 @@ Guitar_processorAudioProcessor::Guitar_processorAudioProcessor()
         .withOutput("Output", juce::AudioChannelSet::stereo(), true)
 #endif
     ),
-    apvts(*this, nullptr, "PARAMETERS", createParameterLayout()),
-    ds1(1, "Boss-DS1", 0.1f, 20.0f, 0)
+    apvts(std::make_unique<juce::AudioProcessorValueTreeState>(*this, nullptr, "PARAMETERS", createParameterLayout())),
+    audioEngine(std::make_unique<AudioEngine>())
+    
 #endif
-{ }
+{
+    juce::File userDataDirectory =
+        juce::File::getSpecialLocation(
+            juce::File::userApplicationDataDirectory)
+        .getChildFile("GuitarProcessor");
+	juce::File NAMModelsDirectory = userDataDirectory.getChildFile("Models").getChildFile("NAM");
+	auto result = NAMModelsDirectory.createDirectory();
+    namModelManager = std::make_unique<NAMModelManager>(NAMModelsDirectory);
+
+    presetsManager = std::make_unique<PresetsManager>(userDataDirectory);
+
+    currentPreset = presetsManager->initialize();
+
+    std::vector<EffectCreationInfo> creationInfo;
+    if (createEffectCreationInfos(currentPreset, creationInfo))
+        audioEngine->loadEffectChain(creationInfo);
+    startTimer(50);
+}
 
 Guitar_processorAudioProcessor::~Guitar_processorAudioProcessor()
 {
+    stopTimer();
 }
 
 //==============================================================================
@@ -96,6 +116,7 @@ void Guitar_processorAudioProcessor::changeProgramName (int index, const juce::S
 //==============================================================================
 void Guitar_processorAudioProcessor::prepareToPlay (double sampleRate, int samplesPerBlock)
 {
+	audioEngine->prepareToPlay(sampleRate, samplesPerBlock);
     // Use this method as the place to do any pre-playback
     // initialisation that you need..
 }
@@ -141,17 +162,8 @@ void Guitar_processorAudioProcessor::processBlock (juce::AudioBuffer<float>& buf
     {
         buffer.clear(channel, 0, buffer.getNumSamples());
     }
-
-    float gain = *apvts.getRawParameterValue("gain");
-    ds1.process(buffer);
-    //for (int channel = 0; channel < totalNumInputChannels; ++channel)
-    //{
-    //    auto* channelData = buffer.getWritePointer (channel);
-    //    for(int i = 0; i < buffer.getNumSamples(); i++)
-    //    {
-    //        channelData[i] *= gain;
-    //    }
-    //}
+	audioEngine->process(buffer);
+    
 }
 
 //==============================================================================
@@ -200,4 +212,78 @@ juce::AudioProcessorValueTreeState::ParameterLayout Guitar_processorAudioProcess
     return layout;
 }
 
+const std::vector<NAMModelInfo>& Guitar_processorAudioProcessor::getNAMModels()
+{
+	namModelManager->scanModels();
+    return namModelManager->getModels();
+}
 
+const NAMModelInfo* Guitar_processorAudioProcessor::getNAMModelById(const juce::String& id)
+{
+	return namModelManager->getModelById(id);
+}
+
+bool Guitar_processorAudioProcessor::createEffectCreationInfos(const juce::ValueTree& preset, std::vector<EffectCreationInfo>& result)
+{
+    result.clear();
+	auto effects = preset.getChildWithName("EffectChain");
+    if (!effects.isValid()) return false;
+	for (int i = 0; i < effects.getNumChildren(); i++)
+	{
+		auto effect = effects.getChild(i);
+        if(!effect.hasProperty("id"))
+			return false;
+        if (effect.getProperty("id").toString().isEmpty())
+            return false;
+		EffectCreationInfo info;
+        if (!(EffectSerialization::stringToEffectType(effect.getProperty("type"), info.type)&&
+            EffectSerialization::stringToEffectModel(effect.getProperty("model"), info.model)))
+		{
+			return false;
+		}
+        info.id = effect.getProperty("id");
+		if (info.model == EffectModel::NAM)
+		{
+			if (!effect.hasProperty("modelId"))
+				return false;
+            if (effect.getProperty("modelId").toString().isEmpty())
+                return false;
+			auto modelInfo = namModelManager->getModelById(effect.getProperty("modelId"));
+			if (modelInfo != nullptr)
+			{
+				info.filePath = modelInfo->filePath;
+			}
+            else
+            {
+                return false;
+            }
+		}
+        result.push_back(info);
+	}
+    return true;
+}
+
+bool Guitar_processorAudioProcessor::loadPreset(const juce::String& presetId)
+{
+    auto preset = presetsManager->loadPreset(presetId);
+    if (!preset.isValid())
+        return false;
+
+    std::vector<EffectCreationInfo> creationInfo;
+
+    if (!createEffectCreationInfos(preset, creationInfo))
+        return false;
+
+    if (!audioEngine->loadEffectChain(creationInfo))
+        return false;
+
+    currentPreset = preset;
+    presetsManager->setLastPresetID(presetId);
+    return true;
+}
+
+void Guitar_processorAudioProcessor::timerCallback()
+{
+    if (audioEngine)
+        audioEngine->serviceQueues();
+}

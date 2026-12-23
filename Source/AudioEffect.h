@@ -11,21 +11,24 @@
 #pragma once
 #include "EffectType.h"
 #include <JuceHeader.h>
+#include "EffectModel.h"
 class AudioEffect
 {
 protected:
-	int id;
+	juce::String id;
 	EffectType type;
+	EffectModel model;
 	juce::String name;
 	bool enabled;
 public:
-	AudioEffect(int id, EffectType type, const juce::String name)
-		: id(id), type(type), name(name), enabled(true)
+	AudioEffect(juce::String id, EffectType type, EffectModel model, const std::string name)
+		: id(id), type(type), model(model), name(name), enabled(true)
 	{
 	}
 	virtual ~AudioEffect() {}
-	int getId() const { return id; }
+	juce::String getId() const { return id; }
 	EffectType getType() const { return type; }
+	EffectModel getModel() const { return model; }
 	const	juce::String& getName() const { return name; }
 	bool isEnabled() const { return enabled; }
 	void setEnabled(bool isEnabled) { enabled = isEnabled; }

@@ -11,21 +11,21 @@
 #include "BossDS1.h"
 #include <JuceHeader.h>
 
-BossDS1::BossDS1(int id, const juce::String name, float level, float tone, float dist)
-    : Distortion(id, name, level), tone("Tone", tone), dist("Dist", dist)
+BossDS1::BossDS1(juce::String id)
+    : Distortion(id, "BOSS DS1", EffectModel::BOSS_DS1, 0.5f), tone("Tone", 0.5f), dist("Dist", 0.5f)
 {
 }
 
 void BossDS1::process(juce::AudioBuffer<float>& buffer) 
 {
-    float* channelData;
-    float gain = calcGain();//calculating gain value
-    for (int channel = 0; channel < buffer.getNumChannels(); channel++)
-    {
-        channelData = buffer.getWritePointer(channel);
-        applyDist(channelData, buffer.getNumSamples(), gain);//appling distortion to channel
+    //float* channelData;
+    //float gain = calcGain();//calculating gain value
+    //for (int channel = 0; channel < buffer.getNumChannels(); channel++)
+    //{
+    //    channelData = buffer.getWritePointer(channel);
+    //    applyDist(channelData, buffer.getNumSamples(), gain);//appling distortion to channel
 
-    }
+    //}
 }
 
 void BossDS1::applyDist(float* channelData, int size, float gain)

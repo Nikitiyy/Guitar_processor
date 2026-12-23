@@ -11,14 +11,15 @@
 #pragma once
 #include "AudioEffect.h"
 #include <JuceHeader.h>
+#include "EffectModel.h"
 #include "EffectParameter.h"
 class Distortion : public AudioEffect
 {
 protected:
 	EffectParameter level;
 public:
-	Distortion(int id, const juce::String name, float level = 1.0f)
-		: AudioEffect(id, EffectType::Distortion, name), level("Level", level)
+	Distortion(juce::String id, const std::string name, EffectModel model, float level = 1.0f)
+		: AudioEffect(id, EffectType::Distortion, model, name), level("Level", level)
 	{
 	}
 	virtual ~Distortion() {}

@@ -20,5 +20,7 @@ enum class EffectType
 	Phaser,
 	Tremolo,
 	Vibrato,
-	WahWah
+	WahWah,
+	AMP,
+	NAM
 };

@@ -1,11 +1,18 @@
 /*
   ==============================================================================
 
-    AudioEffect.cpp
-    Created: 21 Oct 2026 9:19:35pm
+    NAMDeviceType.h
+    Created: 24 Nov 2026 9:08:46am
     Author:  VICTUS
 
   ==============================================================================
 */
 
-#include "AudioEffect.h"
+#pragma once
+enum class NAMDeviceType
+{
+    amp_cab,
+    amp,
+    cab,
+    pedal
+};
